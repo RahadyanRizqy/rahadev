@@ -147,7 +147,7 @@
 
     function imageField(label, path, opts = {}) {
         const dir = opts.dir || 'root';
-        const input = h('input', { type: 'text', placeholder: 'assets/â€¦', autocomplete: 'off', spellcheck: 'false' });
+        const input = h('input', { type: 'text', placeholder: 'assets/…', autocomplete: 'off', spellcheck: 'false' });
         const preview = h('img', { class: 'img-preview', alt: '' });
         const refreshPreview = () => {
             const src = input.value.trim();
@@ -185,7 +185,7 @@
                             changed();
                             render();
                         }
-                    }, 'âœ•')
+                    }, '✕')
                 ));
             });
             box.append(input);
@@ -508,7 +508,7 @@
             h('h2', { class: 'field-label', text: 'Stats' }),
             objectListField('Stats', 'about.stats', {
                 singular: 'stat',
-                title: (item) => `${item.value || 0}${item.suffix || ''} â€” ${item.label || ''}`,
+                title: (item) => `${item.value || 0}${item.suffix || ''} — ${item.label || ''}`,
                 create: () => ({ value: 0, suffix: '+', label: 'New stat' }),
                 body: (body, path) => body.append(
                     numberField('Value', `${path}.value`),
@@ -723,7 +723,7 @@
 
     async function save() {
         if (!state.dirty) return;
-        setStatus('saving', 'Savingâ€¦');
+        setStatus('saving', 'Saving…');
         try {
             await api('PUT', '/api/content', state.content);
             state.dirty = false;
@@ -744,7 +744,7 @@
     }
 
     async function loadContent() {
-        setStatus('loading', 'Loadingâ€¦');
+        setStatus('loading', 'Loading…');
         try {
             state.content = await api('GET', '/api/content');
             state.assets = await api('GET', '/api/assets');
@@ -858,7 +858,7 @@
                         renderEditor();
                         refreshPreview();
                         $('#backup-dialog').close();
-                        toast('Backup loaded â€” press Save to publish it');
+                        toast('Backup loaded — press Save to publish it');
                     } catch (e) {
                         toast(e.message || 'Restore failed', 'err');
                     }
@@ -890,7 +890,7 @@
                 updateButtons();
                 renderEditor();
                 refreshPreview();
-                toast('Content imported â€” review and Save');
+                toast('Content imported — review and Save');
             } catch (e) {
                 toast('Invalid JSON file', 'err');
             }
