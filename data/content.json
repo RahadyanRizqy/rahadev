@@ -9,7 +9,7 @@
     "ogImage": "assets/rahadyanrizqy-profile-pic.png",
     "themeColor": "#1a1b26",
     "favicon": "assets/developer-logo.png",
-    "titleMarquee": "Rahadyan's Personal Website"
+    "titleMarquee": "Rahadyan Rizqy "
   },
   "nav": {
     "logoPrompt": "~/",
@@ -576,17 +576,90 @@
         "label": "Desktop & Game"
       }
     ],
-    "items": []
+    "items": [
+      {
+        "title": "Berburu Mora",
+        "category": "desktop",
+        "description": "BerburuMora is a Genshin Impact-inspired game that uses collision detection algorithms to create interactive gameplay focused on collecting Mora and avoiding obstacles.",
+        "image": {
+          "src": "https://res.cloudinary.com/djuiifbkv/image/upload/v1798037975/berburu-mora-v3_iadikb.png",
+          "alt": "berburu-mora-banner",
+          "width": 0,
+          "height": 0
+        },
+        "placeholderIcon": "fas fa-folder-open",
+        "tech": [
+          "Python",
+          "Tkinter"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/RahadyanRizqy/BerburuMora",
+            "icon": "fab fa-github"
+          }
+        ]
+      },
+      {
+        "title": "RALB Rust",
+        "category": "devops",
+        "description": "Reimplementing the Resource-Aware Least Busy (RALB) algorithm from Go to Rust for Container and VM environments, using persistent raw TCP connections and binary serialization to minimize parent–child communication latency.",
+        "image": {
+          "src": "https://res.cloudinary.com/djuiifbkv/image/upload/v1798037707/ralbrust_yndc97.jpg",
+          "alt": "ralb-rust-banner",
+          "width": 0,
+          "height": 0
+        },
+        "placeholderIcon": "fas fa-folder-open",
+        "tech": [
+          "Rust",
+          "Load Balancing",
+          "Linux"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/RahadyanRizqy/ralbrust",
+            "icon": "fab fa-github"
+          }
+        ]
+      },
+      {
+        "title": "Argosari Village Website",
+        "category": "web",
+        "description": "A collaborative website development project with the KKN-PPM UGM Swadarma Senduro 2026, created to introduce Argosari village through a digital platform and support its online presence.",
+        "image": {
+          "src": "https://res.cloudinary.com/djuiifbkv/image/upload/v1798039966/argosari-web-v2_rntqem.png",
+          "alt": "",
+          "width": 0,
+          "height": 0
+        },
+        "placeholderIcon": "fas fa-folder-open",
+        "tech": [],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/RahadyanRizqy/Web-Argosari-Lumajang",
+            "icon": "fab fa-github"
+          },
+          {
+            "label": "Live Demo",
+            "url": "https://argosari.pages.dev/",
+            "icon": "fas fa-external-link-alt"
+          }
+        ]
+      }
+    ]
   },
   "contact": {
     "eyebrow": "04 // contact",
     "title": "Get In Touch",
     "subtitle": "Let's discuss your next project or collaboration opportunity",
-    "email": "work@rahadyan.qzz.io",
+    "email": "work@rahadev.web.id",
     "links": [
       {
         "title": "LinkedIn",
-        "display": "linkedin.com/in/rahadyanrizqy",
+        "display": "rahadyanrizqy",
         "url": "https://www.linkedin.com/in/rahadyanrizqy/",
         "icon": "fab fa-linkedin-in"
       },
@@ -601,7 +674,7 @@
       "title": "Have an idea or an opportunity?",
       "text": "My inbox is always open, whether it's about backend systems, infrastructure, or just a good tech conversation.",
       "buttonLabel": "Say Hello",
-      "buttonHref": "mailto:work@rahadyan.qzz.io"
+      "buttonHref": "mailto:work@rahadev.web.id"
     }
   },
   "footer": {
