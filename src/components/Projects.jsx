@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from '../anim.js';
 import { SectionHeader } from './About.jsx';
-import { visible, safeUrl, isExternal, iconClass, richText, prefersReducedMotion } from '../lib.jsx';
+import { visible, safeUrl, assetUrl, isExternal, iconClass, richText, prefersReducedMotion } from '../lib.jsx';
 
 function sizeAttrs(image) {
     const w = Number(image.width);
@@ -20,7 +20,7 @@ function ProjectCard({ project, categories }) {
             {image.src ? (
                 <div className="relative aspect-video overflow-hidden bg-[#0b0c14]">
                     <img
-                        src={safeUrl(image.src)}
+                        src={assetUrl(image.src)}
                         alt={image.alt || `${project.title} screenshot`}
                         {...sizeAttrs(image)}
                         loading="lazy"

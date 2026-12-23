@@ -10,6 +10,24 @@ export const safeUrl = (value) => {
 
 export const isExternal = (url) => /^https?:/i.test(url);
 
+const ASSET_BASE = String(
+    (typeof window !== 'undefined' && window.__ASSET_BASE_URL__) || import.meta.env.VITE_ASSET_BASE_URL || ''
+).trim().replace(/\/+$/, '');
+
+/**
+ * Resolves an image/asset path. Absolute URLs (Cloudinary, GitHub raw, etc.) are
+ * used as-is; relative paths (e.g. `assets/...`) are prefixed with the optional
+ * remote asset base (VITE_ASSET_BASE_URL) when configured.
+ */
+export const assetUrl = (value) => {
+    const url = String(value == null ? '' : value).trim();
+    if (!url) return '';
+    if (/^(https?:|data:|blob:)/i.test(url)) return url;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return '';
+    if (!ASSET_BASE) return url;
+    return `${ASSET_BASE}/${url.replace(/^\/+/, '')}`;
+};
+
 export const iconClass = (value) => String(value || '').replace(/[^a-z0-9 _-]/gi, '').trim();
 
 /** Animations are always enabled; the visitor's reduced-motion preference is intentionally ignored. */

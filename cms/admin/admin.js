@@ -151,7 +151,9 @@
         const preview = h('img', { class: 'img-preview', alt: '' });
         const refreshPreview = () => {
             const src = input.value.trim();
-            preview.src = src ? `/${src.replace(/^\/+/, '')}` : '';
+            preview.src = src
+                ? (/^(https?:|data:|blob:)/i.test(src) ? src : `/${src.replace(/^\/+/, '')}`)
+                : '';
         };
         bindInput(input, path, { onAfter: refreshPreview });
         refreshPreview();
