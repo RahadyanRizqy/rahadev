@@ -53,3 +53,10 @@ npm start
 ```
 
 Run behind a reverse proxy with HTTPS and set `ADMIN_USER` / `ADMIN_PASS`. Back up `data/`.
+
+### Cloudflare Pages (static)
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+`npm run build` copies `data/content.json` and `assets/` into `dist/`, so the static site works without the Node CMS. Edit content locally with `npm start` (CMS/admin on port 3000), then commit `data/content.json` and `assets/` and push. The CMS, `/admin`, `/login` and `/api/*` only run locally (`npm start`), never on Pages.
