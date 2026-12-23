@@ -345,7 +345,7 @@
             });
             const summary = archivedCount
                 ? h('div', { class: 'list-summary' },
-                    h('span', { text: `${activeCount} active Â· ${archivedCount} archived` }),
+                    h('span', { text: `${activeCount} active · ${archivedCount} archived` }),
                     h('button', {
                         type: 'button', class: 'text-btn',
                         onclick: () => { state.hideArchived = !state.hideArchived; render(); }
@@ -353,9 +353,11 @@
                 )
                 : null;
             wrap.append(
-                label ? h('label', { class: 'field-label', text: label }) : null,
-                list,
-                summary,
+                ...[
+                    label ? h('label', { class: 'field-label', text: label }) : null,
+                    list,
+                    summary
+                ].filter(Boolean),
                 h('button', {
                     type: 'button', class: 'add-item-btn', style: 'margin-top:8px',
                     onclick: () => {
@@ -436,7 +438,7 @@
             imageField('Favicon', 'site.favicon', { dir: 'root' }),
             textField('Title marquee text', 'site.titleMarquee', { desc: 'Scrolling browser tab title. Leave empty to disable.' }),
             textField('Language', 'site.lang', { placeholder: 'en' }),
-            h('div', { class: 'field-desc', text: `Detected origin: ${window.location.origin}${site.url ? ` Â· manual override: ${site.url}` : ' Â· auto'}` })
+            h('div', { class: 'field-desc', text: `Detected origin: ${window.location.origin}${site.url ? ` · manual override: ${site.url}` : ' · auto'}` })
         );
     }
 
@@ -545,7 +547,7 @@
             h('h2', { class: 'field-label', text: `Technologies (${listCountLabel(skills.items, 'tech')})` }),
             objectListField('Technologies', 'skills.items', {
                 singular: 'technology',
-                title: (item, i) => `${item.name || '(untitled)'} Â· ${item.category || '?'}`,
+                title: (item, i) => `${item.name || '(untitled)'} · ${item.category || '?'}`,
                 create: () => ({ name: 'New tech', category: cats[0] ? cats[0].id : 'tools', url: '', icon: '', ariaLabel: '', keywords: '' }),
                 body: (body, path, item) => body.append(
                     textField('Name', `${path}.name`),
@@ -607,7 +609,6 @@
                         desc: 'Font Awesome class used when there is no screenshot.'
                     }),
                     tagsField('Tech tags', `${path}.tech`),
-                    h('h2', { class: 'field-label', text: 'Links' }),
                     objectListField('Links', `${path}.links`, {
                         singular: 'link',
                         title: (item) => item.label || '(untitled)',
