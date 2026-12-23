@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { visible, safeUrl, assetUrl, isExternal, iconClass, prefersReducedMotion } from '../lib.jsx';
+import { visible, safeUrl, isExternal, iconClass, prefersReducedMotion } from '../lib.jsx';
 
 function useTypewriter(phrases) {
     const [text, setText] = useState(phrases[0] || '');
@@ -171,7 +171,7 @@ export default function Hero({ content }) {
                             />
                             <div className="hero-avatar-frame relative z-[2] h-full w-full rounded-full bg-gradient-to-br from-blue to-purple p-[5px] shadow-[0_0_0_9px_var(--c-glow-1),0_26px_60px_var(--c-glow-blue)]">
                                 <img
-                                    src={assetUrl(hero.avatar && hero.avatar.src)}
+                                    src={safeUrl(hero.avatar && hero.avatar.src)}
                                     alt={(hero.avatar && hero.avatar.alt) || ''}
                                     width="320"
                                     height="320"
@@ -189,7 +189,7 @@ export default function Hero({ content }) {
                                         i === 2 ? 'right-[-7%] top-[13%] [animation-delay:-2.8s]' : ''
                                     } ${i === 3 ? '-bottom-[1%] -right-[2%] [animation-delay:-4s]' : ''}`}
                                 >
-                                    <img src={assetUrl(src)} alt="" width="24" height="24" className="h-6 w-6 object-contain" />
+                                    <img src={safeUrl(src)} alt="" width="24" height="24" className="h-6 w-6 object-contain" />
                                 </span>
                             ))}
                         </div>

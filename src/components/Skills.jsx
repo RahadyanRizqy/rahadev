@@ -122,7 +122,7 @@ export default function Skills({ content }) {
                                 data-tip={item.name}
                                 aria-label={item.ariaLabel || item.name}
                             >
-                                <img src={assetUrl(item.icon)} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                                <img src={safeUrl(item.icon)} alt="" width="48" height="48" loading="lazy" decoding="async" />
                             </a>
                         );
                     })}
