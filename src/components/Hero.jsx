@@ -84,17 +84,6 @@ export default function Hero({ content }) {
                 duration: 3,
                 ease: 'sine.inOut'
             });
-
-            gsap.to(root.current.querySelector('.hero-parallax'), {
-                yPercent: 12,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: root.current,
-                    start: 'top top',
-                    end: 'bottom top',
-                    scrub: true
-                }
-            });
         }, root);
         return () => ctx.revert();
     }, []);
@@ -109,9 +98,9 @@ export default function Hero({ content }) {
                         'radial-gradient(ellipse at 20% 10%, var(--c-glow-1), transparent 55%), radial-gradient(ellipse at 80% 90%, var(--c-glow-2), transparent 55%)'
                 }}
             />
-            <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-6 pt-4 md:pt-6">
+            <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-6 pt-3 md:pt-5">
                 <div className="grid items-center gap-[clamp(2rem,6vw,5rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-                    <div className="min-w-0 hero-parallax">
+                    <div className="min-w-0">
                         <p className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-[var(--c-chip)] px-[0.95rem] py-[0.4rem] font-code text-[0.82rem] text-mark">
                             <span className="font-semibold text-green" aria-hidden="true">$</span>
                             {hero.eyebrow}

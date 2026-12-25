@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     'use strict';
 
     const $ = (sel, root = document) => root.querySelector(sel);

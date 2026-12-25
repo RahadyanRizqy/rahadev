@@ -48,7 +48,7 @@ export default function Contact({ content, showToast }) {
     };
 
     return (
-        <section id="contact" ref={root} className="border-t border-border-soft bg-bg py-[clamp(76px,10vw,116px)]">
+        <section id="contact" ref={root} className="border-t border-border-soft bg-bg pt-[56px] pb-[clamp(76px,10vw,76px)]">
             <div className="mx-auto max-w-[1120px] px-6">
                 <SectionHeader section={contact} />
 

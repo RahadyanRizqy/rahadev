@@ -6,9 +6,18 @@ import { prefersReducedMotion } from './lib.jsx';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
+let cancelScrollListeners = null;
+
+function clearScrollCancelListeners() {
+    if (cancelScrollListeners) {
+        cancelScrollListeners();
+        cancelScrollListeners = null;
+    }
+}
+
 /**
  * Smoothly animates window scroll to the top (0) or a section selector/element.
- * Uses GSAP ScrollToPlugin with easing and cancels automatically if the user scrolls manually.
+ * Uses GSAP ScrollToPlugin with easing and cancels immediately if the user scrolls manually.
  */
 export function smoothScrollTo(target) {
     let destY = 0;
@@ -24,6 +33,7 @@ export function smoothScrollTo(target) {
     const currentY = window.scrollY || window.pageYOffset || 0;
     const distance = Math.abs(destY - currentY);
 
+    clearScrollCancelListeners();
     gsap.killTweensOf(window, 'scrollTo');
 
     if (prefersReducedMotion() || distance < 2) {
@@ -31,12 +41,25 @@ export function smoothScrollTo(target) {
         return true;
     }
 
+    const stopOnUserInput = () => {
+        gsap.killTweensOf(window, 'scrollTo');
+        clearScrollCancelListeners();
+    };
+    window.addEventListener('wheel', stopOnUserInput, { passive: true, once: true });
+    window.addEventListener('touchstart', stopOnUserInput, { passive: true, once: true });
+    cancelScrollListeners = () => {
+        window.removeEventListener('wheel', stopOnUserInput);
+        window.removeEventListener('touchstart', stopOnUserInput);
+    };
+
     const duration = Math.min(1.15, Math.max(0.55, distance / 1800));
     gsap.to(window, {
         duration,
         ease: 'power3.inOut',
         scrollTo: { y: destY, autoKill: true },
-        overwrite: 'auto'
+        overwrite: 'auto',
+        onComplete: clearScrollCancelListeners,
+        onInterrupt: clearScrollCancelListeners
     });
     return true;
 }

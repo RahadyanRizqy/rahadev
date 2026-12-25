@@ -64,7 +64,7 @@ export default function Skills({ content }) {
     };
 
     return (
-        <section id="skills" ref={root} className="border-t border-border-soft bg-gradient-to-b from-bg to-bg-alt py-[clamp(76px,10vw,116px)]">
+        <section id="skills" ref={root} className="border-t border-border-soft bg-gradient-to-b from-bg to-bg-alt pt-[56px] pb-[clamp(76px,10vw,76px)]">
             <div className="mx-auto max-w-[1120px] px-6">
                 <SectionHeader section={skills} />
 

@@ -66,7 +66,7 @@ export default function About({ content }) {
     const lines = Array.isArray(terminal.lines) ? terminal.lines : [];
 
     return (
-        <section id="about" ref={root} className="border-t border-border-soft bg-bg-alt py-[clamp(76px,10vw,116px)]">
+        <section id="about" ref={root} className="border-t border-border-soft bg-bg-alt pt-[56px] pb-[clamp(76px,10vw,76px)]">
             <div className="mx-auto max-w-[1120px] px-6">
                 <SectionHeader section={about} />
 
