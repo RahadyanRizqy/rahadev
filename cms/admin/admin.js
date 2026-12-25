@@ -436,7 +436,6 @@
             }),
             textField('Theme color', 'site.themeColor', { placeholder: '#1a1b26' }),
             imageField('Favicon', 'site.favicon', { dir: 'root' }),
-            textField('Title marquee text', 'site.titleMarquee', { desc: 'Scrolling browser tab title. Leave empty to disable.' }),
             textField('Language', 'site.lang', { placeholder: 'en' }),
             h('div', { class: 'field-desc', text: `Detected origin: ${window.location.origin}${site.url ? ` · manual override: ${site.url}` : ' · auto'}` })
         );

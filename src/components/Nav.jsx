@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { handleHashClick } from '../anim.js';
 import { visible, safeUrl } from '../lib.jsx';
 
 export default function Nav({ content, activeId, theme, onToggleTheme }) {
@@ -7,6 +8,13 @@ export default function Nav({ content, activeId, theme, onToggleTheme }) {
     const nav = content.nav || {};
     const links = visible(nav.links);
     const first = links[0];
+
+    const closeNavAndScroll = (event, href) => {
+        handleHashClick(event, href, () => {
+            document.body.classList.remove('nav-open');
+            setOpen(false);
+        });
+    };
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 8);
@@ -52,6 +60,7 @@ export default function Nav({ content, activeId, theme, onToggleTheme }) {
                     href={safeUrl(first ? first.href : '#home')}
                     className="inline-flex items-baseline whitespace-nowrap font-code text-[1.08rem] font-bold tracking-[-0.02em] no-underline"
                     aria-label={nav.logoLabel}
+                    onClick={(e) => closeNavAndScroll(e, safeUrl(first ? first.href : '#home'))}
                 >
                     <span className="mr-px text-purple">{nav.logoPrompt}</span>
                     <span className="gradient-text">{nav.logoName}</span>
@@ -73,7 +82,7 @@ export default function Nav({ content, activeId, theme, onToggleTheme }) {
                                     href={safeUrl(link.href)}
                                     className={`nav-link${active ? ' active' : ''}`}
                                     aria-current={active ? 'location' : undefined}
-                                    onClick={() => setOpen(false)}
+                                    onClick={(e) => closeNavAndScroll(e, safeUrl(link.href))}
                                 >
                                     {link.label}
                                 </a>

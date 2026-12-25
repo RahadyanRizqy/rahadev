@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { gsap, handleHashClick } from '../anim.js';
 import { visible, safeUrl, isExternal, iconClass, prefersReducedMotion } from '../lib.jsx';
 
 function useTypewriter(phrases) {
@@ -100,7 +100,7 @@ export default function Hero({ content }) {
     }, []);
 
     return (
-        <section id="home" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden pt-[70px] pb-20">
+        <section id="home" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden pt-[108px] md:pt-[116px] pb-20">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -z-10"
@@ -109,7 +109,7 @@ export default function Hero({ content }) {
                         'radial-gradient(ellipse at 20% 10%, var(--c-glow-1), transparent 55%), radial-gradient(ellipse at 80% 90%, var(--c-glow-2), transparent 55%)'
                 }}
             />
-            <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-6">
+            <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-6 pt-4 md:pt-6">
                 <div className="grid items-center gap-[clamp(2rem,6vw,5rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
                     <div className="min-w-0 hero-parallax">
                         <p className="hero-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-[var(--c-chip)] px-[0.95rem] py-[0.4rem] font-code text-[0.82rem] text-mark">
@@ -131,11 +131,11 @@ export default function Hero({ content }) {
                             {hero.description}
                         </p>
                         <div className="hero-buttons mb-[1.7rem] flex flex-wrap gap-[0.9rem]">
-                            <a href={safeUrl(primary.href)} className="btn btn-primary">
+                            <a href={safeUrl(primary.href)} className="btn btn-primary" onClick={(e) => handleHashClick(e, safeUrl(primary.href))}>
                                 {primary.label}
                                 <i className="fas fa-arrow-right" aria-hidden="true" />
                             </a>
-                            <a href={safeUrl(secondary.href)} className="btn btn-secondary">
+                            <a href={safeUrl(secondary.href)} className="btn btn-secondary" onClick={(e) => handleHashClick(e, safeUrl(secondary.href))}>
                                 {secondary.label}
                             </a>
                         </div>
@@ -201,6 +201,7 @@ export default function Hero({ content }) {
                 <a
                     href="#about"
                     aria-label="Scroll to About section"
+                    onClick={(e) => handleHashClick(e, '#about')}
                     className="scroll-cue absolute left-1/2 bottom-[22px] flex -translate-x-1/2 flex-col items-center gap-[0.55rem] font-code text-[0.68rem] uppercase tracking-[0.22em] text-dim no-underline transition-colors hover:text-blue"
                 >
                     <span>scroll</span>

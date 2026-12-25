@@ -8,8 +8,7 @@
     "ogDescription": "Backend & DevOps engineer building scalable backend systems, cloud infrastructure, and automated deployment pipelines.",
     "ogImage": "assets/rahadyanrizqy-profile-pic.png",
     "themeColor": "#1a1b26",
-    "favicon": "assets/developer-logo.png",
-    "titleMarquee": "Rahadyan Rizqy "
+    "favicon": "assets/developer-logo.png"
   },
   "nav": {
     "logoPrompt": "~/",

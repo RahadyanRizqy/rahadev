@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import './anim.js';
+import { smoothScrollTo } from './anim.js';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
 import Skills from './components/Skills.jsx';
 import Projects from './components/Projects.jsx';
 import Contact, { Footer } from './components/Contact.jsx';
-import { visible, absoluteUrl, prefersReducedMotion } from './lib.jsx';
+import { visible, absoluteUrl } from './lib.jsx';
 
 const THEME_KEY = 'portfolio-theme';
 
@@ -54,9 +54,7 @@ export default function App() {
         }
     });
     const [activeId, setActiveId] = useState('home');
-    const [scrolled, setScrolled] = useState(false);
     const [showTop, setShowTop] = useState(false);
-    const [progress, setProgress] = useState(0);
     const [toasts, setToasts] = useState([]);
     const toastId = useRef(0);
 
@@ -88,29 +86,6 @@ export default function App() {
     }, [theme, content]);
 
     useEffect(() => {
-        if (!content) return undefined;
-        const title = content.site && content.site.titleMarquee;
-        if (!title || prefersReducedMotion()) {
-            if (content.site && content.site.title) document.title = content.site.title;
-            return undefined;
-        }
-        let pos = 0;
-        let timer = null;
-        const tick = () => {
-            document.title = title.slice(pos) + title.slice(0, pos);
-            pos += 1;
-            if (pos > title.length) {
-                pos = 0;
-                timer = window.setTimeout(tick, 2000);
-            } else {
-                timer = window.setTimeout(tick, 180);
-            }
-        };
-        timer = window.setTimeout(tick, 1200);
-        return () => window.clearTimeout(timer);
-    }, [content]);
-
-    useEffect(() => {
         const sections = Array.from(document.querySelectorAll('main section[id]'));
         let ticking = false;
         const onScroll = () => {
@@ -118,9 +93,6 @@ export default function App() {
             ticking = true;
             window.requestAnimationFrame(() => {
                 const y = window.scrollY || window.pageYOffset;
-                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-                setProgress(scrollable > 0 ? Math.min(y / scrollable, 1) : 0);
-                setScrolled(y > 8);
                 setShowTop(y > 600);
 
                 let current = sections[0] ? sections[0].id : 'home';
@@ -179,13 +151,6 @@ export default function App() {
                 Skip to content
             </a>
 
-            <div className="pointer-events-none fixed top-0 left-0 z-[1100] h-[3px] w-full" aria-hidden="true">
-                <span
-                    className="block h-full rounded-r-[3px] bg-gradient-to-r from-blue to-purple [background-size:220%_100%] [animation:gradientPan_4s_linear_infinite]"
-                    style={{ width: `${(progress * 100).toFixed(2)}%` }}
-                />
-            </div>
-
             <Nav content={content} activeId={activeId} theme={theme} onToggleTheme={toggleTheme} />
 
             <main id="main">
@@ -203,7 +168,12 @@ export default function App() {
                 className={`to-top${showTop ? ' is-visible' : ''}`}
                 aria-label="Back to top"
                 title="Back to top"
-                onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
+                onClick={() => {
+                    smoothScrollTo(0);
+                    if (window.location.hash && window.history && window.history.replaceState) {
+                        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                }}
             >
                 <i className="fas fa-arrow-up" aria-hidden="true" />
             </button>

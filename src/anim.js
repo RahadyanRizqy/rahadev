@@ -1,9 +1,64 @@
 import { useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { prefersReducedMotion } from './lib.jsx';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+/**
+ * Smoothly animates window scroll to the top (0) or a section selector/element.
+ * Uses GSAP ScrollToPlugin with easing and cancels automatically if the user scrolls manually.
+ */
+export function smoothScrollTo(target) {
+    let destY = 0;
+
+    if (target !== 0 && target !== '#home' && target !== '#top') {
+        const el = typeof target === 'string' ? document.querySelector(target) : target;
+        if (!el) return false;
+        const nav = document.querySelector('nav');
+        const offset = nav ? nav.offsetHeight : 70;
+        destY = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - offset));
+    }
+
+    const currentY = window.scrollY || window.pageYOffset || 0;
+    const distance = Math.abs(destY - currentY);
+
+    gsap.killTweensOf(window, 'scrollTo');
+
+    if (prefersReducedMotion() || distance < 2) {
+        window.scrollTo(0, destY);
+        return true;
+    }
+
+    const duration = Math.min(1.15, Math.max(0.55, distance / 1800));
+    gsap.to(window, {
+        duration,
+        ease: 'power3.inOut',
+        scrollTo: { y: destY, autoKill: true },
+        overwrite: 'auto'
+    });
+    return true;
+}
+
+export function handleHashClick(event, href, onAfter) {
+    const url = String(href || '').trim();
+    if (!url.startsWith('#') || url.length < 2) {
+        if (onAfter) onAfter();
+        return;
+    }
+    const target = document.querySelector(url);
+    if (!target) {
+        if (onAfter) onAfter();
+        return;
+    }
+    event.preventDefault();
+    if (onAfter) onAfter();
+    smoothScrollTo(url);
+    if (window.location.hash !== url && window.history && window.history.pushState) {
+        window.history.pushState(null, '', url);
+    }
+}
 
 /**
  * Animates every `[data-reveal]` element inside `ref` on scroll with a small stagger.
